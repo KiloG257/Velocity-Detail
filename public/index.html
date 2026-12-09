@@ -71,7 +71,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:var(--silver);position:relative;content:""}
 .menu-btn span::before{position:absolute;top:-6px}
 .menu-btn span::after{position:absolute;top:6px}
-@media (max-width:899px){
+@media (max-width:999px){
   .menu-btn{display:grid}
   .head-book{display:none}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);border-bottom:1px solid var(--line)}
@@ -138,6 +138,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .addons li span:last-child{font:700 1rem var(--display);color:var(--orange-hi);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:959px){.pkgs{grid-template-columns:minmax(0,1fr);max-width:34rem}.pkg-desc{min-height:0}}
 @media (max-width:719px){.addons{grid-template-columns:minmax(0,1fr)}}
+
+/* travel estimate */
+.est{margin-top:4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem;align-items:start}
+.est-copy{display:grid;gap:1.2rem;min-width:0}
+.est-copy h3{font-size:clamp(1.6rem,3.4vw,2.2rem)}
+.est-lead{color:var(--silver);font-size:1.1rem}
+.area-rules{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+.area-rules li{display:grid;gap:.2rem;padding-left:1rem;border-left:3px solid var(--blue)}
+.area-rules li:nth-child(2){border-color:var(--orange)}
+.area-rules b{font:800 1.05rem var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.05em}
+.area-rules span{color:var(--mute);font-size:.98rem}
+.est-panel{display:grid;gap:1.1rem;padding:1.6rem;background:var(--navy);border:1px solid var(--line);border-radius:6px;min-width:0}
+.est-panel h3{font-size:1.3rem;color:var(--blue-hi)}
+.est-result{display:grid;gap:.55rem;padding:1.1rem 1.2rem;border:1px solid var(--blue);border-radius:6px;background:rgba(30,144,255,.08)}
+.est-line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-variant-numeric:tabular-nums}
+.est-line span:last-child{font-weight:600;white-space:nowrap}
+.est-total{margin-top:.2rem;padding-top:.7rem;border-top:1px dashed var(--line);font:800 1.05rem var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.04em}
+.est-total span:last-child{font-size:2rem;line-height:1;color:var(--orange-hi)}
+.est-msg{color:var(--mute);font-size:.92rem}
+.est-note{color:var(--mute);font-size:.88rem}
+@media (max-width:899px){.est{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:559px){.est-panel{padding:1.25rem}}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;list-style:none;margin:0;padding:0;counter-reset:s}
@@ -253,6 +275,7 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
     <nav class="menu" id="menu" aria-label="Main">
       <ul>
         <li><a href="#services">Packages</a></li>
+        <li><a href="#estimate">Travel</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#results">Results</a></li>
         <li><a href="#pay">Pay</a></li>
@@ -270,7 +293,7 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
       <div class="hero-copy">
         <p class="eyebrow">Mobile auto detailing &middot; Est. 2024</p>
         <h1>Your car, detailed <span class="hot">right where it's parked.</span></h1>
-        <p class="lede">Velocity Detailing is a mobile detailing company. We come to your driveway, office or garage, you pick the package, and you pay when the work is done.</p>
+        <p class="lede">Velocity Detailing is a mobile detailing company. We come to your driveway, office or garage, you pick the package, and you pay when the work is done. Serving Oswego County and surrounding areas.</p>
         <div class="cta-row">
           <a class="btn" href="#book">Book a detail</a>
           <a class="btn btn-ghost" href="#services">See packages</a>
@@ -364,6 +387,44 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
         <li><span>Extra odor treatment</span><span>$45</span></li>
         <li><span>Engine bay detail</span><span>$40</span></li>
       </ul>
+
+      <div class="est" id="estimate">
+        <div class="est-copy">
+          <h3>Service area and travel</h3>
+          <p class="est-lead">We offer mobile detailing throughout Oswego County and surrounding areas.</p>
+          <ul class="area-rules">
+            <li><b>Travel included</b><span>Any location within a 20-mile radius of Oswego, NY.</span></li>
+            <li><b>$2 per extra mile</b><span>Beyond that radius, travel is $2 for each additional mile, based on the one-way distance from Oswego. This rate helps cover the round-trip travel required to service your vehicle.</span></li>
+            <li><b>No surprises</b><span>We calculate and confirm any travel fee before your appointment is scheduled.</span></li>
+          </ul>
+        </div>
+        <div class="est-panel">
+          <h3>Check your price</h3>
+          <div class="fields">
+            <label class="field" for="e-package">Package
+              <select id="e-package">
+                <option value="express">Express</option>
+                <option value="signature" selected>Signature</option>
+                <option value="full">Full Velocity</option>
+              </select>
+            </label>
+            <label class="field" for="e-size">Vehicle size
+              <select id="e-size">
+                <option value="car">Car or coupe</option>
+                <option value="suv">SUV or truck</option>
+                <option value="xl">Large SUV or van</option>
+              </select>
+            </label>
+            <label class="field full" for="e-where">Your town or ZIP code
+              <input id="e-where" type="text" list="e-towns" autocomplete="off" placeholder="Pulaski or 13142">
+            </label>
+          </div>
+          <datalist id="e-towns"></datalist>
+          <div class="est-result" id="e-result" aria-live="polite"></div>
+          <a class="btn btn-block" id="e-go" href="#book" hidden>Request this detail</a>
+          <p class="est-note">Starting prices. Add-ons are extra. Distances are approximate, and we confirm your final price and any travel fee before we schedule.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -436,13 +497,13 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
           <h3>Venmo</h3>
           <p>Send your payment to our Venmo.</p>
           <a class="btn btn-blue btn-block" data-venmo href="#pay" target="_blank" rel="noopener">Pay with Venmo</a>
-          <div class="handle"><span data-venmo-handle>@YourVenmo</span><button class="copy" type="button" data-copy="venmo">Copy</button></div>
+          <div class="handle"><span data-venmo-handle>@KyleKilo</span><button class="copy" type="button" data-copy="venmo">Copy</button></div>
         </div>
         <div class="pay-tile">
           <h3>Cash App</h3>
           <p>Send your payment to our Cash App.</p>
           <a class="btn btn-blue btn-block" data-cashapp href="#pay" target="_blank" rel="noopener">Pay with Cash App</a>
-          <div class="handle"><span data-cashapp-handle>$YourCashTag</span><button class="copy" type="button" data-copy="cashapp">Copy</button></div>
+          <div class="handle"><span data-cashapp-handle>$KyleReynolds3</span><button class="copy" type="button" data-copy="cashapp">Copy</button></div>
         </div>
         <div class="pay-tile">
           <h3>Cash</h3>
@@ -512,16 +573,16 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
       <aside class="aside">
         <div class="aside-card">
           <h3>Call or text</h3>
-          <a class="big-link" data-tel data-phone href="#book">(555) 010-0199</a>
+          <a class="big-link" data-tel data-phone href="#book">(315) 806-5819</a>
           <button class="copy" type="button" data-copy="phone" style="justify-self:start">Copy number</button>
         </div>
         <div class="aside-card">
           <h3>Email</h3>
-          <a data-mailto data-email href="#book">hello@example.com</a>
+          <a data-mailto data-email href="#book">velocitydetailing2019@gmail.com</a>
         </div>
         <div class="aside-card">
           <h3>Where we work</h3>
-          <p>We come to you. Add your address or ZIP code to the request and we will confirm we can get there.</p>
+          <p>We come to you throughout Oswego County and surrounding areas. Travel is included within 20 miles of Oswego, NY. Use the price checker under Packages to see any travel fee.</p>
         </div>
         <div class="aside-card">
           <h3>Hours</h3>
@@ -555,6 +616,10 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
           <summary>What if I need to reschedule?</summary>
           <p>Message us as early as you can. We ask for 24 hours' notice so we can offer your slot to someone else.</p>
         </details>
+        <details>
+          <summary>Do you charge for travel?</summary>
+          <p>Travel is included within a 20-mile radius of Oswego, NY. Beyond that, it is $2 per additional mile, based on the one-way distance from Oswego. We confirm any travel fee before we schedule your appointment.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -577,8 +642,8 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
       <div>
         <h3>Contact</h3>
         <ul>
-          <li><a data-tel data-phone href="#book">(555) 010-0199</a></li>
-          <li><a data-mailto data-email href="#book">hello@example.com</a></li>
+          <li><a data-tel data-phone href="#book">(315) 806-5819</a></li>
+          <li><a data-mailto data-email href="#book">velocitydetailing2019@gmail.com</a></li>
           <li hidden data-social="facebook"><a data-social-link target="_blank" rel="noopener">Facebook</a></li>
           <li hidden data-social="instagram"><a data-social-link target="_blank" rel="noopener">Instagram</a></li>
         </ul>
@@ -602,7 +667,7 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
   <a class="btn btn-sm btn-block" href="#book">Book now</a>
 </div>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDetailing","name":"Velocity Detailing","description":"Mobile auto detailing. We come to your home, office or garage.","foundingDate":"2024","paymentAccepted":"Cash, Square, Venmo, Cash App"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDetailing","name":"Velocity Detailing","description":"Mobile auto detailing. We come to your home, office or garage.","foundingDate":"2024","areaServed":"Oswego County, New York","paymentAccepted":"Cash, Square, Venmo, Cash App"}</script>
 
 <script>
 (function () {
@@ -627,7 +692,13 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
   $$('[data-tel]').forEach(function (el) { el.href = 'tel:' + SITE.phoneDigits; });
   $$('[data-email]').forEach(function (el) { el.textContent = SITE.email; });
   $$('[data-mailto]').forEach(function (el) { el.href = 'mailto:' + SITE.email; });
-  $$('[data-hours]').forEach(function (el) { el.textContent = SITE.hours; });
+  $$('[data-hours]').forEach(function (el) {
+    el.textContent = '';
+    SITE.hours.split(' | ').forEach(function (line, i) {
+      if (i) el.appendChild(document.createElement('br'));
+      el.appendChild(document.createTextNode(line));
+    });
+  });
   $$('[data-square]').forEach(function (el) { el.href = SITE.squareLink; });
   $$('[data-venmo]').forEach(function (el) { el.href = 'https://venmo.com/u/' + SITE.venmoUser; });
   $$('[data-venmo-handle]').forEach(function (el) { el.textContent = '@' + SITE.venmoUser; });
@@ -661,11 +732,85 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
     r.addEventListener('change', function () {
       size = r.value; renderPrices();
       var s = $('#f-size'); if (s) s.value = size;
+      var e = $('#e-size'); if (e) { e.value = size; renderEstimate(); }
     });
   });
   $$('[data-pick]').forEach(function (b) {
-    b.addEventListener('click', function () { $('#f-package').value = b.getAttribute('data-pick'); });
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-pick');
+      $('#f-package').value = k;
+      var ep = $('#e-package'); if (ep) { ep.value = k; renderEstimate(); }
+    });
   });
+
+  /* travel estimate: travel is free inside freeMiles of Oswego, then perMile per extra one-way mile */
+  var TRAVEL = { freeMiles: 20, perMile: 2 };
+  /* [town, ZIP, approximate one-way road miles from Oswego, NY]. Edit or add rows freely. */
+  var TOWNS = [
+    ["Oswego","13126",0],["Scriba","13126",4],["Minetto","13115",6],
+    ["Fulton","13069",12],["Hannibal","13074",13],["Mexico","13114",15],
+    ["Phoenix","13135",17],["Central Square","13036",19],["Mallory","13103",22],
+    ["Parish","13131",23],["Pulaski","13142",26],["Altmar","13302",28],
+    ["Fair Haven","13064",28],["Baldwinsville","13027",28],["Brewerton","13029",27],
+    ["West Monroe","13167",27],["Constantia","13044",30],["Sandy Creek","13145",30],
+    ["Bernhards Bay","13028",31],["Cicero","13039",31],["Cato","13033",32],
+    ["Red Creek","13143",33],["North Syracuse","13212",33],["Liverpool","13088",34],
+    ["Cleveland","13042",36],["Lacona","13083",36],["Syracuse","13202",37],
+    ["Williamstown","13493",40],["Weedsport","13166",40],["Adams","13605",42],
+    ["Auburn","13021",48],["Camden","13316",52],["Oneida","13421",55],
+    ["Watertown","13601",63]
+  ];
+  var PKG = { express: ["Express", 0], signature: ["Signature", 1], full: ["Full Velocity", 2] };
+  var SIZE = { car: "Car or coupe", suv: "SUV or truck", xl: "Large SUV or van" };
+  var est = null;
+  function money(n) { return '$' + n; }
+  function findTown(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return null;
+    var i, zip = q.match(/\b\d{5}\b/);
+    if (zip) { for (i = 0; i < TOWNS.length; i++) { if (TOWNS[i][1] === zip[0]) return TOWNS[i]; } }
+    q = q.replace(/\d{5}/g, '').replace(/,?\s*(ny|new york)\b/g, '').replace(/[^a-z .'-]/g, '').trim();
+    if (!q) return null;
+    for (i = 0; i < TOWNS.length; i++) { if (TOWNS[i][0].toLowerCase() === q) return TOWNS[i]; }
+    var hits = TOWNS.filter(function (t) { return t[0].toLowerCase().indexOf(q) === 0; });
+    return hits.length === 1 ? hits[0] : null;
+  }
+  function row(label, value, cls) {
+    var d = document.createElement('div'); d.className = 'est-line' + (cls ? ' ' + cls : '');
+    var a = document.createElement('span'); a.textContent = label;
+    var b = document.createElement('span'); b.textContent = value;
+    d.appendChild(a); d.appendChild(b); return d;
+  }
+  function note(text) { var p = document.createElement('p'); p.className = 'est-msg'; p.textContent = text; return p; }
+  function renderEstimate() {
+    var pkg = $('#e-package').value, sz = $('#e-size').value, q = $('#e-where').value;
+    var el = $$('[data-base]')[PKG[pkg][1]];
+    var base = +el.getAttribute('data-base') + +(el.getAttribute('data-' + sz) || 0);
+    var box = $('#e-result'), go = $('#e-go'), t = findTown(q);
+    box.textContent = '';
+    box.appendChild(row(PKG[pkg][0] + ' (' + SIZE[sz] + ')', money(base)));
+    est = null;
+    go.hidden = !q.trim();
+    if (!q.trim()) { box.appendChild(note('Enter your town or ZIP code to see travel and your total.')); return; }
+    if (!t) { box.appendChild(note("We don't have that location in our quick list. Send a request and we will calculate any travel fee and confirm it before we schedule.")); return; }
+    var extra = Math.max(0, t[2] - TRAVEL.freeMiles), fee = extra * TRAVEL.perMile;
+    box.appendChild(row('Travel to ' + t[0], fee ? money(fee) : 'Included'));
+    box.appendChild(note(fee
+      ? 'About ' + t[2] + ' miles from Oswego, so ' + extra + ' miles past the ' + TRAVEL.freeMiles + '-mile radius at ' + money(TRAVEL.perMile) + ' a mile.'
+      : 'About ' + t[2] + ' miles from Oswego, inside the ' + TRAVEL.freeMiles + '-mile radius.'));
+    box.appendChild(row('Estimated total', money(base + fee), 'est-total'));
+    est = { town: t[0], pkg: pkg, size: sz, fee: fee, total: base + fee };
+  }
+  var townList = $('#e-towns');
+  TOWNS.forEach(function (t) { var o = document.createElement('option'); o.value = t[0]; o.label = t[1]; townList.appendChild(o); });
+  ['#e-package', '#e-size'].forEach(function (s) { $(s).addEventListener('change', renderEstimate); });
+  $('#e-where').addEventListener('input', renderEstimate);
+  $('#e-go').addEventListener('click', function () {
+    $('#f-package').value = $('#e-package').value;
+    $('#f-size').value = $('#e-size').value;
+    $('#f-where').value = $('#e-where').value.trim();
+  });
+  renderEstimate();
 
   /* before / after sliders */
   $$('[data-ba]').forEach(function (fig) {
@@ -719,6 +864,9 @@ footer{background:#030812;border-top:1px solid var(--line);padding-block:3rem 2r
       'Preferred day: ' + v('#f-date') + ', ' + opt('#f-time'),
       'Location: ' + v('#f-where')
     ];
+    if (est && est.pkg === $('#f-package').value && est.size === $('#f-size').value) {
+      text.push('Estimate: ' + money(est.total) + (est.fee ? ' (includes ' + money(est.fee) + ' travel)' : ' (travel included)'));
+    }
     if (v('#f-notes')) text.push('Notes: ' + v('#f-notes'));
     text = text.join('\n');
     $('#req-text').textContent = text;
